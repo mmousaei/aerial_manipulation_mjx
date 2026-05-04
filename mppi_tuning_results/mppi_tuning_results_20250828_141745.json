@@ -1,0 +1,382 @@
+[
+  {
+    "params": {
+      "horizon_steps": 30,
+      "num_samples": 128,
+      "temperature": 0.1,
+      "lambda_": 0.5,
+      "noise_std": 0.1,
+      "dt": 0.1
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 30,
+      "num_samples": 128,
+      "temperature": 0.1,
+      "lambda_": 2.0,
+      "noise_std": 1.0,
+      "dt": 0.05
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 50,
+      "num_samples": 512,
+      "temperature": 0.1,
+      "lambda_": 1.0,
+      "noise_std": 0.1,
+      "dt": 0.04
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 40,
+      "num_samples": 64,
+      "temperature": 0.1,
+      "lambda_": 1.0,
+      "noise_std": 0.1,
+      "dt": 0.1
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 30,
+      "num_samples": 128,
+      "temperature": 2.0,
+      "lambda_": 0.5,
+      "noise_std": 1.0,
+      "dt": 0.05
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 30,
+      "num_samples": 512,
+      "temperature": 1.0,
+      "lambda_": 1.0,
+      "noise_std": 2.0,
+      "dt": 0.05
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 50,
+      "num_samples": 128,
+      "temperature": 1.0,
+      "lambda_": 2.0,
+      "noise_std": 0.1,
+      "dt": 0.04
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 30,
+      "num_samples": 512,
+      "temperature": 2.0,
+      "lambda_": 0.5,
+      "noise_std": 1.0,
+      "dt": 0.05
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 20,
+      "num_samples": 64,
+      "temperature": 0.5,
+      "lambda_": 1.0,
+      "noise_std": 0.1,
+      "dt": 0.02
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 50,
+      "num_samples": 128,
+      "temperature": 1.0,
+      "lambda_": 2.0,
+      "noise_std": 1.0,
+      "dt": 0.04
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 40,
+      "num_samples": 512,
+      "temperature": 2.0,
+      "lambda_": 0.1,
+      "noise_std": 0.1,
+      "dt": 0.02
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 50,
+      "num_samples": 128,
+      "temperature": 0.1,
+      "lambda_": 0.1,
+      "noise_std": 0.1,
+      "dt": 0.05
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 50,
+      "num_samples": 128,
+      "temperature": 0.1,
+      "lambda_": 2.0,
+      "noise_std": 0.5,
+      "dt": 0.05
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 30,
+      "num_samples": 128,
+      "temperature": 2.0,
+      "lambda_": 1.0,
+      "noise_std": 0.5,
+      "dt": 0.1
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 30,
+      "num_samples": 512,
+      "temperature": 1.0,
+      "lambda_": 2.0,
+      "noise_std": 1.0,
+      "dt": 0.05
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 30,
+      "num_samples": 64,
+      "temperature": 1.0,
+      "lambda_": 0.1,
+      "noise_std": 0.5,
+      "dt": 0.04
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 40,
+      "num_samples": 128,
+      "temperature": 2.0,
+      "lambda_": 0.5,
+      "noise_std": 0.1,
+      "dt": 0.02
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 50,
+      "num_samples": 512,
+      "temperature": 0.1,
+      "lambda_": 1.0,
+      "noise_std": 1.0,
+      "dt": 0.1
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 40,
+      "num_samples": 128,
+      "temperature": 1.0,
+      "lambda_": 2.0,
+      "noise_std": 0.1,
+      "dt": 0.04
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  },
+  {
+    "params": {
+      "horizon_steps": 20,
+      "num_samples": 64,
+      "temperature": 0.1,
+      "lambda_": 0.1,
+      "noise_std": 1.0,
+      "dt": 0.02
+    },
+    "metrics": {
+      "position_error": Infinity,
+      "orientation_error": Infinity,
+      "control_smoothness": 0.0,
+      "planning_time": Infinity,
+      "stability_score": 0.0,
+      "energy_efficiency": 0.0
+    },
+    "score": Infinity
+  }
+]

@@ -1,0 +1,87 @@
+<mujoco model="hexarotor0">
+    <compiler inertiafromgeom="true" coordinate="local"/>
+    <!-- <option	timestep="0.01" gravity="0 0 -9.81" density="1" viscosity="1e-5" /> -->
+    <option gravity="0 0 -9.81" density="1" viscosity="1e-5" />
+    <!-- <option integrator="implicit"  noslip_iterations="1000" sdf_iterations="1000" sdf_initpoints="1000" mpr_iterations="1000" iterations="10000" gravity="0 0 -9.81" density="1" viscosity="1e-5" ls_tolerance="0.0001" ls_iterations="1000">
+        <flag multiccd="enable" warmstart="enable" filterparent="disable" override="enable" eulerdamp="enable"/>
+    </option> -->
+    <asset>
+        <texture name="myTexture" file="checkered.png" />
+        <material name="checkered" texture="myTexture" />
+    </asset>
+    <worldbody>
+        
+        <!-- Floor -->
+        <geom name="floor" pos="0 0 0" size="20 20 .2" type="box"  conaffinity="1" condim="3" material="checkered"/>
+        <!-- Wall -->
+        <geom name="wall" pos="15 0 5" size="0.2 5 5" type="box"  conaffinity="1" rgba="0.5 0.5 0.5 1" condim="3" />
+        <!-- Light source definition -->
+        <light name="my_light" pos="0 0 35" dir="0 0 -1" diffuse="1 1 1" specular="0.5 0.5 0.5"/>
+        <body name="hexarotor" pos="10 0 4" quat="1 0 0 0">
+            <geom name="core" type="box" pos="0 0 0" quat="1 0 0 0" size="0.25 0.25 0.03" rgba="0.3 0.3 0.8 1" mass="2"/>
+
+            <!-- Define six rotor arms with updated length -->
+            <geom name="arm1" type="box" pos="0.5149 0.2973 0"   size="0.6 0.005 0.003" rgba="0.3 0.3 0.8 1" mass="0.05" quat="0.966 0 0 0.259"/>
+            <geom name="arm2" type="box" pos="0 0.6 0"           size="0.6 0.005 0.003" rgba="0.3 0.3 0.8 1" mass="0.05" quat="0.707 0 0 0.707"/>
+            <geom name="arm3" type="box" pos="-0.5149 0.2973 0"  size="0.6 0.005 0.003" rgba="0.3 0.3 0.8 1" mass="0.05" quat="0.259 0 0 0.966"/>
+            <geom name="arm4" type="box" pos="-0.5149 -0.2973 0" size="0.6 0.005 0.003" rgba="0.3 0.3 0.8 1" mass="0.05" quat="-0.259 0 0 0.966"/>
+            <geom name="arm5" type="box" pos="0 -0.6 0"          size="0.6 0.005 0.003" rgba="0.3 0.3 0.8 1" mass="0.05" quat="0.707 0 0 -0.707"/>
+            <geom name="arm6" type="box" pos="0.5149 -0.2973 0"  size="0.6 0.005 0.003" rgba="0.3 0.3 0.8 1" mass="0.05" quat="0.966 0 0 -0.259"/>
+            
+            <!-- <geom name="end_effector" type="box" pos="1 0 0"     size="1 0.01 0.01" rgba="0.3 0.3 0.8 1" mass="0.000" quat="1 0 0 0"/> -->
+            <geom name="end_effector" type="cylinder" pos="1 0 0" size="0.01 1" rgba="0.3 0.3 0.8 1" mass="0.000" quat="0.707 0 0.707 0 "/>
+            <camera name="end_effector_cam" pos="1.1 0 0" euler="0 0 0" fovy="45"/>
+
+            <!-- Adding boxes to act as female part of the hexagonal bolt -->
+            <geom name="latch1" type="box" pos="2.05 0 0.045"           size="0.04 0.02 0.005" rgba="0.3 0.3 0.8 1" mass="0.000" quat="1 0 0 0"/>
+            <geom name="latch2" type="box" pos="2.05 -0.0389 -0.0225"   size="0.04 0.02 0.005" rgba="0.3 0.3 0.8 1" mass="0.000" quat="0.5 0.866 0 0"/>
+            <geom name="latch3" type="box" pos="2.05 -0.0389 0.0225 "   size="0.04 0.02 0.005" rgba="0.3 0.3 0.8 1" mass="0.000" quat="0.5 -0.866 0 0"/>
+            <geom name="latch4" type="box" pos="2.05 0 -0.045"          size="0.04 0.02 0.005" rgba="0.3 0.3 0.8 1" mass="0.000" quat="1 0 0 0"/>
+            <geom name="latch5" type="box" pos="2.05 0.0389 -0.0225"    size="0.04 0.02 0.005" rgba="0.3 0.3 0.8 1" mass="0.000" quat="0.5 -0.866 0 0"/>
+            <geom name="latch6" type="box" pos="2.05 0.0389 0.0225"     size="0.04 0.02 0.005" rgba="0.3 0.3 0.8 1" mass="0.000" quat="0.5 0.866 0 0"/>
+
+            <joint name="root" type="free" damping="0" armature="0" pos="0 0 0" />
+
+            <!-- Actuator sites to attach actuators for fully actuated control -->
+            <site name="forceX"  type="box" pos="0 0 0"  size="0.025 0.025 0.025" rgba="0.3 0.8 0.3 1"/>
+            <site name="forceY"  type="box" pos="0 0 0"  size="0.025 0.025 0.025" rgba="0.3 0.8 0.3 1"/>
+            <site name="forceZ"  type="box" pos="0 0 0"  size="0.025 0.025 0.025" rgba="0.3 0.8 0.3 1"/>
+            <site name="momentX" type="box" pos="0 0 0"  size="0.025 0.025 0.025" rgba="0.3 0.8 0.3 1"/>
+            <site name="momentY" type="box" pos="0 0 0"  size="0.025 0.025 0.025" rgba="0.3 0.8 0.3 1"/>
+            <site name="momentZ" type="box" pos="0 0 0"  size="0.025 0.025 0.025" rgba="0.3 0.8 0.3 1"/>
+
+            <!-- Updated thruster geometries for collisions -->
+            <geom name="thruster0" type="cylinder" pos="1.1047 0.6378 0"    size="0.5 0.0025"  quat = "0.9659 -0.2242 -0.1291 0." rgba="0.3 0.8 0.3 1" mass = ".0025"/>
+            <geom name="thruster1" type="cylinder" pos="0 1.2756 0"         size="0.5 0.0025"  quat = "0.9659 0.0 0.2588   0."     rgba="0.3 0.8 0.3 1" mass = ".0"/>
+            <geom name="thruster2" type="cylinder" pos="-1.1047 0.6378 0"   size="0.5 0.0025"  quat = "0.9659 0.2242 -0.1291 0."     rgba="0.3 0.8 0.3 1" mass = ".0"/>
+            <geom name="thruster3" type="cylinder" pos="-1.1047 -0.6378 0"  size="0.5 0.0025"  quat = "0.9659 -0.2242 -0.1291 0."     rgba="0.3 0.8 0.3 1" mass = ".0"/>
+            <geom name="thruster4" type="cylinder" pos="0 -1.2756 0"        size="0.5 0.0025"  quat = "0.9659 0.0 0.2588   0."     rgba="0.3 0.8 0.3 1" mass = ".0"/>
+            <geom name="thruster5" type="cylinder" pos="1.1047 -0.6378 0"   size="0.5 0.0025"  quat = "0.9659 0.2242 -0.1291 0."     rgba="0.3 0.8 0.3 1" mass = ".0"/>
+            <!-- Propeller geometry -->
+            <!-- <geom name="propeller1" type="box" pos="1.1047 0.6378 0" size="0.02 0.5 0.005" quat="0.9659 -0.2242 -0.1291 0." rgba="0.3 0.8 0.3 1" mass=".0"/> -->
+            <!-- Hinge joint for propeller rotation -->
+            <!-- <joint name="propeller1_joint" type="hinge" pos="1.1047 0.6378 0" axis="0 0 1"/> -->
+
+            
+        </body>
+        <body name="bolt" pos="14.7 0 4.07">
+            <geom name="bolt_side1" type="box" size="0.04 0.02 0.035" pos="0 0 0" rgba="0.8 0.5 0.2 1" quat="0 0 0.866 0.5"/>
+            <geom name="bolt_side2" type="box" size="0.04 0.02 0.035" pos="0 0 0" rgba="0.8 0.5 0.2 1" quat="0 0 -0.866 0.5"/>
+            <geom name="bolt_side3" type="box" size="0.04 0.02 0.035" pos="0 0 0" rgba="0.8 0.5 0.2 1" quat="0 0 1 0"/>
+            <joint name="bolt_joint" type="hinge" axis="1 0 0" pos="0 0 0" range="-180 180"/>
+        </body>
+
+    </worldbody>
+    <actuator>
+        <!-- Actuators for fully actuated control -->
+        <motor  ctrllimited="true" ctrlrange="-40.0 40.0" gear="1  0. 0. 0. 0. 0." site="forceX"/>
+        <motor  ctrllimited="true" ctrlrange="-40.0 40.0" gear="0  1. 0. 0. 0. 0." site="forceY"/>
+        <motor  ctrllimited="true" ctrlrange="0.0 40"     gear="0  0. 1. 0. 0. 0." site="forceZ"/>
+        <motor  ctrllimited="true" ctrlrange="-10 10"     gear="0  0. 0. 1. 0. 0." joint="root"/>
+        <motor  ctrllimited="true" ctrlrange="-10 10"     gear="0  0. 0. 0. 1. 0." joint="root"/>
+        <motor  ctrllimited="true" ctrlrange="-10 10"     gear="0  0. 0. 0. 0. 1." joint="root"/>
+        <!-- <motor  ctrllimited="true" ctrlrange="-10 10"     gear="0. 0. 0. 1. 0. 0." site="momentX"/> -->
+        <!-- <motor  ctrllimited="true" ctrlrange="-10 10"     gear="0. 0. 0. 0. 1. 0." site="momentY"/> -->
+        <!-- <motor  ctrllimited="true" ctrlrange="-10 10"     gear="0. 0. 0. 0. 0. 1." site="momentZ"/> -->
+    </actuator>
+</mujoco>

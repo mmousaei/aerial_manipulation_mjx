@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  hex_lqr:
+    build: .
+    container_name: hex_lqr_container
+    runtime: nvidia
+    volumes:
+      - .:/workspace
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - DISPLAY=${DISPLAY}
+      - MUJOCO_GL=egl
+      - PYTHONPATH=/workspace
+      # ACADOS environment variables
+      - ACADOS_SOURCE_DIR=/tmp/acados
+      - LD_LIBRARY_PATH=/tmp/acados/lib:${LD_LIBRARY_PATH}
+      # Fix CUDA version mismatch warnings
+      - XLA_PYTHON_CLIENT_PREALLOCATE=false
+      - XLA_PYTHON_CLIENT_MEM_FRACTION=0.6
+      - TF_CPP_MIN_LOG_LEVEL=2
+      # Force CUDA forward compatibility
+      - CUDA_FORWARD_COMPATIBILITY=1
+      # ROS networking - connect to host ROS master
+      - ROS_MASTER_URI=http://10.87.229.28:11311
+      - ROS_IP=10.87.229.28
+      - ROS_HOSTNAME=10.87.229.28
+    network_mode: host
+    stdin_open: true
+    tty: true
+    command: /bin/bash

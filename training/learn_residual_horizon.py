@@ -1,0 +1,99 @@
+import numpy as np
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+import joblib
+import os
+import glob
+from network_structures.RNN_horizon import DynamicsModelRNN  # Assuming adaptation for sequence prediction
+
+# Assuming your data is organized in a way that each sequence of states and actions is long enough
+# to extract subsequences of the desired length (51 states and 50 actions per sequence)
+
+def prepare_sequences(states, actions, next_states, sequence_length=50):
+    """
+    Prepare data sequences for training the model to predict a sequence of future states.
+    This function assumes that `states`, `actions`, and `next_states` are numpy arrays
+    containing sequences of data points.
+    """
+    X, y = [], []
+    for i in range(len(states) - sequence_length):
+        state_sequence = states[i]  # Initial state
+        action_sequence = actions[i:i+sequence_length].flatten()  # Sequence of actions
+        next_state_sequence = next_states[i+1:i+1+sequence_length].flatten()  # Sequence of next states
+        X.append(np.concatenate([state_sequence, action_sequence]))
+        y.append(next_state_sequence)
+    return np.array(X), np.array(y)
+
+def main():
+    # Load data
+    data_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data/full_state_dynamics_learning"))
+    data_files = glob.glob(os.path.join(data_dir, "*.npz"))
+    all_states, all_actions, all_next_states = [], [], []
+    for file_path in data_files:
+        data = np.load(file_path)
+        all_states.append(data['states'])
+        all_actions.append(data['actions'])
+        all_next_states.append(data['next_states'])
+
+    states = np.concatenate(all_states, axis=0)
+    actions = np.concatenate(all_actions, axis=0)
+    next_states = np.concatenate(all_next_states, axis=0)
+
+    # Prepare sequences
+    sequence_length = 50
+    X, y = prepare_sequences(states, actions, next_states, sequence_length)
+    
+    # Define your model
+    input_dim = states.shape[1] + actions.shape[1] * sequence_length
+    output_dim = states.shape[1] * sequence_length
+    hidden_dim = 128  # Example hidden dimension, adjust based on your data/model
+    model = DynamicsModelRNN(input_dim, hidden_dim, output_dim)  # Initialize your sequence model here
+    
+    # Split data
+    X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
+    
+    # Scale data
+    scaler = StandardScaler()
+    X_train_scaled = scaler.fit_transform(X_train)
+    X_val_scaled = scaler.transform(X_val)
+    
+    # Convert to PyTorch datasets
+    train_dataset = TensorDataset(torch.tensor(X_train_scaled, dtype=torch.float32), torch.tensor(y_train, dtype=torch.float32))
+    val_dataset = TensorDataset(torch.tensor(X_val_scaled, dtype=torch.float32), torch.tensor(y_val, dtype=torch.float32))
+    
+    # DataLoader
+    train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)
+    val_loader = DataLoader(val_dataset, batch_size=64)
+    
+    # Training setup
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+    criterion = nn.MSELoss()
+    epochs = 100
+    
+    # Training loop
+    for epoch in range(epochs):
+        model.train()
+        total_loss = 0
+        for X_batch, y_batch in train_loader:
+            optimizer.zero_grad()
+            predictions = model(X_batch)
+            loss = criterion(predictions, y_batch)
+            loss.backward()
+            optimizer.step()
+            total_loss += loss.item()
+        
+        print(f'Epoch {epoch+1}/{epochs}, Loss: {total_loss/len(train_loader)}')
+    
+    # Evaluate the model
+    # Add your evaluation code here to test the trained model on validation data
+    
+    # Save the model and scaler
+    torch.save(model.state_dict(), 'dynamics_model_horizon_full_state.pth')
+    joblib.dump(scaler, 'scaler_horizon_full_state.save')
+
+if __name__ == "__main__":
+    main()
